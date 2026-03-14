@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV – Ola Sjöstedt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #111d2e;
+      --navy-mid:    #1e3255;
+      --blue:        #2c5282;
+      --blue-lt:     #4a6b9a;
+      --gold:        #b8983e;
+      --gold-lt:     #d4b46a;
+      --gold-dim:    rgba(184,152,62,.15);
+      --white:       #ffffff;
+      --off:         #f7f8fa;
+      --text:        #1c2330;
+      --muted:       #64718a;
+      --border:      #e2e6ed;
+    }
+
+    @media print {
+      body { background: white; }
+      .page { box-shadow: none; }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #edf0f5;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 2.5rem 1rem;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(10,30,60,.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* ── HEADER ── */
+    .cv-header {
+      background: linear-gradient(160deg, #0d1a2b 0%, #162640 55%, #1e3255 100%);
+      padding: 3rem 3.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cv-header::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,152,62,.12);
+      pointer-events: none;
+    }
+    .cv-header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: rgba(184,152,62,.3);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative; z-index: 1;
+    }
+
+    .name-block {}
+    .cv-eyebrow {
+      font-size: .7rem; font-weight: 500; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--gold-lt);
+      margin-bottom: .8rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .cv-eyebrow::before {
+      content: ''; width: 24px; height: 1px;
+      background: rgba(184,152,62,.5);
+    }
+    h1 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 2.8rem; font-weight: 600;
+      color: var(--white); line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    .cv-title {
+      margin-top: .6rem;
+      font-size: .95rem; font-weight: 300;
+      color: rgba(255,255,255,.55);
+      letter-spacing: .04em;
+    }
+
+    .contact-block {
+      text-align: right;
+    }
+    .contact-item {
+      display: flex; align-items: center; justify-content: flex-end;
+      gap: .5rem;
+      font-size: .82rem; color: rgba(255,255,255,.6);
+      margin-bottom: .4rem;
+    }
+    .contact-item a { color: var(--gold-lt); text-decoration: none; }
+    .contact-icon {
+      width: 18px; height: 18px;
+      background: rgba(184,152,62,.18);
+      border: 1px solid rgba(184,152,62,.3);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem; flex-shrink: 0;
+    }
+
+    /* ── BODY LAYOUT ── */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 0;
+    }
+
+    /* ── MAIN COLUMN ── */
+    .cv-main {
+      padding: 2.8rem 3rem 3rem 3.5rem;
+      border-right: 1px solid var(--border);
+    }
+
+    /* ── SIDEBAR ── */
+    .cv-sidebar {
+      padding: 2.8rem 2rem 3rem;
+      background: var(--off);
+    }
+
+    /* ── SECTION HEADING ── */
+    .section-heading {
+      display: flex; align-items: center; gap: .9rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: .7rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-heading h2 {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--navy-mid);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .section-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .cv-section { margin-bottom: 2.6rem; }
+
+    /* ── JOB ENTRY ── */
+    .job {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: .5rem 1.4rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .job-dates {
+      font-size: .74rem; font-weight: 500;
+      color: var(--gold);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding-top: .18rem;
+      line-height: 1.4;
+    }
+
+    .job-content {}
+    .job-title {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--text); line-height: 1.3;
+      margin-bottom: .2rem;
+    }
+    .job-company {
+      font-size: .8rem; font-weight: 500;
+      color: var(--blue-lt);
+      margin-bottom: .5rem;
+      letter-spacing: .02em;
+    }
+    .job-desc {
+      font-size: .84rem; color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── EDUCATION ENTRY ── */
+    .edu {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: .5rem 1.4rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .edu-dates {
+      font-size: .74rem; font-weight: 500;
+      color: var(--gold);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding-top: .18rem;
+    }
+    .edu-degree {
+      font-family: 'Source Serif 4', serif;
+      font-size: .98rem; font-weight: 600;
+      color: var(--text); margin-bottom: .15rem;
+    }
+    .edu-school {
+      font-size: .8rem; font-weight: 500;
+      color: var(--blue-lt); margin-bottom: .4rem;
+    }
+    .edu-desc {
+      font-size: .82rem; color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── SIDEBAR SKILL BLOCK ── */
+    .skill-section { margin-bottom: 2.2rem; }
+
+    .skill-section .section-heading {
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      font-size: .75rem; font-weight: 500;
+      color: var(--navy-mid);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: .28rem .65rem;
+      margin: 0 .3rem .4rem 0;
+      letter-spacing: .02em;
+    }
+
+    .lang-item {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: .8rem;
+    }
+    .lang-name {
+      font-size: .84rem; font-weight: 500;
+      color: var(--text);
+    }
+    .lang-level {
+      font-size: .72rem; font-weight: 400;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .lang-bar {
+      height: 2px; background: var(--border);
+      border-radius: 2px; margin-top: .3rem;
+      overflow: hidden;
+    }
+    .lang-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      border-radius: 2px;
+    }
+
+    .misc-item {
+      font-size: .82rem; color: var(--muted);
+      padding: .4rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: .6rem;
+      line-height: 1.5;
+    }
+    .misc-item:last-child { border-bottom: none; }
+    .misc-item::before {
+      content: '—';
+      color: var(--gold); flex-shrink: 0;
+      font-size: .7rem; padding-top: .15rem;
+    }
+
+    .profile-note {
+      font-size: .82rem; color: var(--muted);
+      line-height: 1.7;
+      font-style: italic;
+      border-left: 2px solid rgba(184,152,62,.35);
+      padding-left: .9rem;
+      margin-bottom: 2.2rem;
+    }
+
+    @media (max-width: 680px) {
+      .cv-header { padding: 2rem 1.5rem; }
+      .header-inner { flex-direction: column; }
+      .contact-block { text-align: left; }
+      .contact-item { justify-content: flex-start; }
+      .cv-body { grid-template-columns: 1fr; }
+      .cv-main { padding: 2rem 1.5rem; border-right: none; border-bottom: 1px solid var(--border); }
+      .cv-sidebar { padding: 2rem 1.5rem; }
+      .job, .edu { grid-template-columns: 1fr; }
+      .job-dates, .edu-dates { padding-top: 0; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="cv-header">
+    <div class="header-inner">
+      <div class="name-block">
+        <div class="cv-eyebrow">Curriculum Vitae</div>
+        <h1>Ola Sjöstedt</h1>
+        <p class="cv-title">Virkesköpare &nbsp;·&nbsp; GIS-specialist &nbsp;·&nbsp; Skoglig expert</p>
+      </div>
+      <div class="contact-block">
+        <div class="contact-item">
+          <span>Henry Säldes Väg 9, 756 43 Uppsala</span>
+          <span class="contact-icon">📍</span>
+        </div>
+        <div class="contact-item">
+          <span>Född 2 oktober 1976</span>
+          <span class="contact-icon">◎</span>
+        </div>
+        <div class="contact-item">
+          <a href="tel:0767923237">076-792 32 37</a>
+          <span class="contact-icon">☏</span>
+        </div>
+        <div class="contact-item">
+          <a href="mailto:ola.sjoestedt@gmail.com">ola.sjoestedt@gmail.com</a>
+          <span class="contact-icon">✉</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="cv-body">
+
+    <!-- MAIN -->
+    <main class="cv-main">
+
+      <p class="profile-note">
+        Skoglig magister med internationell bakgrund inom GIS och geografisk informationshantering. Bred erfarenhet från virkesköp, kraftledningsprojekt, fältinventering och teknisk GIS-analys i Sverige, Storbritannien och utomlands.
+      </p>
+
+      <!-- ARBETSERFARENHET -->
+      <section class="cv-section">
+        <div class="section-heading">
+          <span class="section-dot"></span>
+          <h2>Arbetserfarenhet</h2>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Jun 2018 –<br/>Nu</div>
+          <div class="job-content">
+            <div class="job-title">Virkesköpare</div>
+            <div class="job-company">AB Karl Hedin Råvara &nbsp;·&nbsp; Uppsala Kommun</div>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Jun 2009 –<br/>Nu</div>
+          <div class="job-content">
+            <div class="job-title">Projektledare – Skogliga åtgärder</div>
+            <div class="job-company">Sweco Energuide AB, Enhet Kraftledningar &nbsp;·&nbsp; Stockholm</div>
+            <p class="job-desc">Skogliga åtgärder relaterade till kraftledningar. Skoglig värdering (Skogsnormen), avverkningsplanering och markåtkomst. Administration och projektansvar. Kommunikation med markägare, myndigheter och företag. Helikopterbesiktning av skogligt underhåll. GIS-ansvarig för gruppen Skog. Förhandling av nya naturreservat (Naturvårdsverket).</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Apr – Maj 2009</div>
+          <div class="job-content">
+            <div class="job-title">Fältinventerare</div>
+            <div class="job-company">Metria, Lantmäteriet &nbsp;·&nbsp; Stockholm</div>
+            <p class="job-desc">Inventering av marktäcke och markanvändning inom EU-projektet LUCAS. Fältarbete i C-län.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Mar 2008 –<br/>Mar 2009</div>
+          <div class="job-content">
+            <div class="job-title">GIS-tekniker &nbsp;/&nbsp; Assistant Engineer</div>
+            <div class="job-company">Farrer Consulting Ltd. &nbsp;·&nbsp; Edinburgh, Skottland</div>
+            <p class="job-desc">Tolkning och analys av geografisk och teknisk information för underhållsplanering av dricksvattenledningsnätverk. Utlokaliserad till Scottish Water.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Maj – Okt 2006</div>
+          <div class="job-content">
+            <div class="job-title">Forskningsbiträde</div>
+            <div class="job-company">Institutionen för Skoglig Resurshushållning, SLU &nbsp;·&nbsp; Umeå</div>
+            <p class="job-desc">Riksinventeringen av Skog. Fältarbete i O, P, R, X, Y och Z-län.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Dec 2005 –<br/>Feb 2006</div>
+          <div class="job-content">
+            <div class="job-title">Forskningsassistent</div>
+            <div class="job-company">Institutionen för Skoglig Resurshushållning, SLU &nbsp;·&nbsp; Umeå</div>
+            <p class="job-desc">Arbete med historisk skogsdata och GIS-uppgifter relaterade till historisk skoglig taxeringsdata.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Maj – Sep 2004</div>
+          <div class="job-content">
+            <div class="job-title">Forskningsbiträde</div>
+            <div class="job-company">Institutionen för Skoglig Resurshushållning, SLU &nbsp;·&nbsp; Umeå</div>
+            <p class="job-desc">Riksinventeringen av Skog. Fältarbete i W, X och Y-län.</p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-dates">Övrigt</div>
+          <div class="job-content">
+            <div class="job-title">Säsongsarbete &amp; Sommarjobb</div>
+            <div class="job-company">Norge &amp; Sverige &nbsp;·&nbsp; 1997–2002</div>
+            <p class="job-desc">Skogsplantering, Långsele (2002) · Trädgårdsarbete &amp; nattvakt, Kviknes Hotell, Balestrand (1997, 1998, 2000) · Skei Hotell i Jölster (1999) · Finse 1222 – hotell &amp; cykeluthyrning, Hardangervidda (1999).</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- UTBILDNING -->
+      <section class="cv-section">
+        <div class="section-heading">
+          <span class="section-dot"></span>
+          <h2>Utbildning</h2>
+        </div>
+
+        <div class="edu">
+          <div class="edu-dates">2004 – 2006</div>
+          <div>
+            <div class="edu-degree">MSc in Geographical Information Management</div>
+            <div class="edu-school">Cranfield University at Silsoe, Storbritannien</div>
+            <p class="edu-desc">Fjärranalys, inventeringsmetodik, geostatistik och ArcGIS.</p>
+          </div>
+        </div>
+
+        <div class="edu">
+          <div class="edu-dates">2000 – 2006</div>
+          <div>
+            <div class="edu-degree">Skoglig Magisterexamen (Skogsvetare)</div>
+            <div class="edu-school">Sveriges Lantbruksuniversitet, Skogshögskolan &nbsp;·&nbsp; Umeå</div>
+            <p class="edu-desc">Skogshushållning som huvudämne.</p>
+          </div>
+        </div>
+
+        <div class="edu">
+          <div class="edu-dates">2003</div>
+          <div>
+            <div class="edu-degree">Utlandsstudier</div>
+            <div class="edu-school">Lincoln University, Nya Zeeland</div>
+            <p class="edu-desc">Ekologi, park- &amp; reservatsplanering och marknadsföring.</p>
+          </div>
+        </div>
+
+        <div class="edu">
+          <div class="edu-dates">1997 – 1998</div>
+          <div>
+            <div class="edu-degree">Grundutbildning Skog, 40 veckor</div>
+            <div class="edu-school">Naturbruksgymnasiet Ljusdal</div>
+            <p class="edu-desc">Praktisk skogsskötsel och grundläggande skoglig teori.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- AKADEMISKA PROJEKT -->
+      <section class="cv-section">
+        <div class="section-heading">
+          <span class="section-dot"></span>
+          <h2>Akademiska projekt</h2>
+        </div>
+
+        <div class="edu">
+          <div class="edu-dates">2005 – 2006</div>
+          <div>
+            <div class="edu-degree">Examensarbete</div>
+            <div class="edu-school">SLU Umeå &amp; Cranfield University at Silsoe</div>
+            <p class="edu-desc"><em>Changes in Spatial Distribution of Deciduous Tree Species in the County of Västerbotten in North Sweden.</em></p>
+          </div>
+        </div>
+
+        <div class="edu">
+          <div class="edu-dates">Maj 2005</div>
+          <div>
+            <div class="edu-degree">Kursprojekt – Land Accounting</div>
+            <div class="edu-school">Institut Géographique National (IGN) &nbsp;·&nbsp; Frankrike</div>
+            <p class="edu-desc">Studie av förändringar i marktäcke och markanvändning genom kombination av geografisk, ekonomisk och ekologisk data. Haute-de-Provence, södra Frankrike.</p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="cv-sidebar">
+
+      <!-- IT -->
+      <div class="skill-section">
+        <div class="section-heading">
+          <span class="section-dot"></span>
+          <h2>IT &amp; GIS</h2>
+        </div>
+        <span class="skill-tag">ArcMap / ArcGIS</span>
+        <span class="skill-tag">ArcPad</span>
+        <span class="skill-tag">ArcCollector</span>
+        <span class="skill-tag">ArcGIS Online</span>
+        <span class="skill-tag">QGIS</span>
+        <span class="skill-tag">MapInfo</span>
+        <span class="skill-tag">Smallworld</span>
+        <span class="skill-tag">Avenza PDF Maps</span>
+        <span class="skill-tag">Microsoft Office</span>
+        <span class="skill-tag">Open Office</span>
+        <span class="skill-tag">GPS &amp; Dataklave</span>
+        <span class="skill-tag">Handdator / Surfplatta</span>
+      </div>
+
+      <!-- SPRÅK -->
+      <div class="skill-section">
+        <div class="section-heading">
+          <span class="section-dot"></span>
+          <h2>Språk</h2>
+        </div>
+
+        <div class="lang-item" style="display:block">
+          <div style="display:flex;justify-content:space-between">
+            <span class="lang-name">Svenska</span>
+            <span class="lang-level">Modersmål</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+        </div>
+
+        <div class="lang-item" style="display:block;margin-top:.8rem">
+          <div style="display:flex;justify-content:space-between">
+            <span class="lang-name">Engelska</span>
+            <span class="lang-level">Flytande</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:92%"></div></div>
+        </div>
+
+        <div class="lang-item" style="display:block;margin-top:.8rem">
+          <div style="display:flex;justify-content:space-between">
+            <span class="lang-name">Tyska</span>
+            <span class="lang-level">Grundläggande</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:30%"></div></div>
+        </div>
+
+        <div class="lang-item" style="display:block;margin-top:.8rem">
+          <div style="display:flex;justify-content:space-between">
+            <span class="lang-name">Spanska / Katalanska</span>
+            <span class="lang-level">Nybörjare</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:15%"></div></div>
+        </div>
+      </div>
+
+      <!-- ÖVRIGT -->
+      <div class="skill-section">
+        <div class="section-heading">
+          <span class="section-dot"></span>
+          <h2>Övrigt</h2>
+        </div>
+        <div class="misc-item">Värnplikt · Sambandsgruppchef, Radarkompani, Flygvapnet F4 Frösön (1996)</div>
+        <div class="misc-item">Körkort Bil och lätt MC (sedan 1995)</div>
+        <div class="misc-item">Erfarenhet av praktiskt jord- och skogsbruk inkl. maskiner och redskap</div>
+        <div class="misc-item">Jägarexamen</div>
+        <div class="misc-item">ESA röj – elsäkerhetsutbildning</div>
+        <div class="misc-item">BM Win – utbildning Lantmäteriet Gävle</div>
+      </div>
+
+      <!-- REFERENSER -->
+      <div class="skill-section">
+        <div class="section-heading">
+          <span class="section-dot"></span>
+          <h2>Referenser</h2>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted);font-style:italic;line-height:1.6">
+          Lämnas på begäran.
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+</div>
+
+</body>
+</html>
